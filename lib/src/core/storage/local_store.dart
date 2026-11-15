@@ -15,7 +15,7 @@ class LocalStore {
     final existing = _baseDirFuture;
     if (existing != null) return existing;
     final created = getApplicationDocumentsDirectory().then((d) async {
-      final dir = Directory(p.join(d.path, 'otizm_destek'));
+      final dir = Directory(p.join(d.path, 'autintellect_data'));
       if (!await dir.exists()) {
         await dir.create(recursive: true);
       }

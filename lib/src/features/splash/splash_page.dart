@@ -17,39 +17,37 @@ class SplashPage extends ConsumerStatefulWidget {
 
 class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
-  
+
   late final Animation<double> _bannerOpacity;
   late final Animation<Offset> _bannerSlide;
 
   late final Animation<double> _iconScale;
   late final Animation<double> _iconOpacity;
-  
+
   late final Animation<double> _textOpacity;
   late final Animation<Offset> _textSlide;
 
   @override
   void initState() {
     super.initState();
-    
+
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2500),
+      duration: const Duration(milliseconds: 2200),
     );
 
-    // 1. Top Banner Animates First
     _bannerOpacity = CurvedAnimation(
       parent: _controller,
       curve: const Interval(0.0, 0.45, curve: Curves.easeIn),
     );
     _bannerSlide = Tween<Offset>(
-      begin: const Offset(0.0, -0.2), // Slides down from the top
+      begin: const Offset(0.0, -0.18),
       end: Offset.zero,
     ).animate(CurvedAnimation(
       parent: _controller,
       curve: const Interval(0.0, 0.5, curve: Curves.easeOutCubic),
     ));
 
-    // 2. Middle Child Icon Animates Second
     _iconScale = CurvedAnimation(
       parent: _controller,
       curve: const Interval(0.25, 0.75, curve: Curves.easeOutBack),
@@ -59,13 +57,12 @@ class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProvid
       curve: const Interval(0.25, 0.65, curve: Curves.easeIn),
     );
 
-    // 3. Bottom Text Animates Last
     _textOpacity = CurvedAnimation(
       parent: _controller,
       curve: const Interval(0.5, 0.9, curve: Curves.easeIn),
     );
     _textSlide = Tween<Offset>(
-      begin: const Offset(0.0, 0.25), // Slides up from the bottom
+      begin: const Offset(0.0, 0.22),
       end: Offset.zero,
     ).animate(CurvedAnimation(
       parent: _controller,
@@ -87,7 +84,7 @@ class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProvid
     try {
       final api = await ref.read(apiClientProvider.future);
       final versionData = await api.getAppVersion();
-      
+
       final minAndroid = versionData['minAndroidVersion'] as String? ?? '1.0.0';
       final minIos = versionData['minIosVersion'] as String? ?? '1.0.0';
       final androidUrl = versionData['androidUrl'] as String? ?? '';
@@ -100,7 +97,7 @@ class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProvid
       if (_isVersionOlder(appVersion, minVersion)) {
         if (!mounted) return;
         _showUpdateDialog(storeUrl);
-        return; // Stop execution to force the update
+        return;
       }
     } catch (e) {
       debugPrint('Version check failed: $e');
@@ -119,13 +116,13 @@ class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProvid
     try {
       final currentClean = current.split('+').first.trim();
       final minClean = minimum.split('+').first.trim();
-      List<int> currentParts = currentClean.split('.').map(int.parse).toList();
-      List<int> minParts = minClean.split('.').map(int.parse).toList();
-      
+      final List<int> currentParts = currentClean.split('.').map(int.parse).toList();
+      final List<int> minParts = minClean.split('.').map(int.parse).toList();
+
       final maxLen = currentParts.length > minParts.length ? currentParts.length : minParts.length;
       for (int i = 0; i < maxLen; i++) {
-        int currentPart = i < currentParts.length ? currentParts[i] : 0;
-        int minPart = i < minParts.length ? minParts[i] : 0;
+        final int currentPart = i < currentParts.length ? currentParts[i] : 0;
+        final int minPart = i < minParts.length ? minParts[i] : 0;
         if (currentPart < minPart) return true;
         if (currentPart > minPart) return false;
       }
@@ -144,7 +141,7 @@ class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProvid
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             title: const Row(
               children: [
-                Icon(Icons.system_update_alt, color: Color(0xFF10B981)),
+                Icon(Icons.system_update_alt, color: Color(0xFF0284C7)),
                 SizedBox(width: 10),
                 Text('Update Required', style: TextStyle(fontWeight: FontWeight.bold)),
               ],
@@ -157,7 +154,7 @@ class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProvid
             actions: [
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF10B981),
+                  backgroundColor: const Color(0xFF0284C7),
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   minimumSize: const Size(double.infinity, 48),
@@ -180,27 +177,26 @@ class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProvid
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFF0F9FF),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 24),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween, // Perfect vertical distribution to fill screen
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // 1. Top Banner (Formerly at the bottom)
               FadeTransition(
                 opacity: _bannerOpacity,
                 child: SlideTransition(
                   position: _bannerSlide,
                   child: Container(
                     width: double.infinity,
-                    height: 180, // Fills space gracefully
+                    height: 185,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(24),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF7C3AED).withOpacity(0.08),
+                          color: const Color(0xFF0284C7).withOpacity(0.14),
                           blurRadius: 20,
                           offset: const Offset(0, 8),
                         ),
@@ -216,20 +212,18 @@ class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProvid
                   ),
                 ),
               ),
-              
-              // 2. Middle Icon (Child Icon)
               FadeTransition(
                 opacity: _iconOpacity,
                 child: ScaleTransition(
                   scale: _iconScale,
                   child: Container(
-                    width: 156, // Bold presence
-                    height: 156,
+                    width: 152,
+                    height: 152,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(36),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF7C3AED).withOpacity(0.12),
+                          color: const Color(0xFF0284C7).withOpacity(0.22),
                           blurRadius: 24,
                           offset: const Offset(0, 10),
                         ),
@@ -239,42 +233,58 @@ class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProvid
                       borderRadius: BorderRadius.circular(36),
                       child: Image.asset(
                         'assets/splash_logo.png',
-                        fit: BoxFit.contain,
+                        fit: BoxFit.cover,
                       ),
                     ),
                   ),
                 ),
               ),
-              
-              // 3. Bottom Text Logo (Larger size & premium feel)
               FadeTransition(
                 opacity: _textOpacity,
                 child: SlideTransition(
                   position: _textSlide,
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: 20),
-                    child: Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Image.asset(
-                            'assets/splash_text.png',
-                            height: 92, // Significantly enlarged to make it extremely prominent
-                            fit: BoxFit.contain,
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            'SPECIAL EDUCATION PORTAL',
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        RichText(
+                          text: const TextSpan(
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 34,
                               fontWeight: FontWeight.w900,
-                              letterSpacing: 4.5,
-                              color: Colors.grey.shade400,
+                              letterSpacing: -0.8,
+                            ),
+                            children: [
+                              TextSpan(
+                                text: 'Aut',
+                                style: TextStyle(color: Color(0xFF1E3A8A)),
+                              ),
+                              TextSpan(
+                                text: 'intellect',
+                                style: TextStyle(color: Color(0xFF0284C7)),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFE0F2FE),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: const Text(
+                            'AAC SPEECH • IEP GOALS • SENSORY HUB',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.8,
+                              color: Color(0xFF0369A1),
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:otizm_destek_app/l10n/app_localizations.dart';
+import 'package:autintellect_core/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import 'features/admin/admin_page.dart';
@@ -22,10 +22,9 @@ final _routerProvider = Provider<GoRouter>((ref) {
       final isLoggedIn = session.valueOrNull?.email != null;
       final goingAuth = state.matchedLocation == '/auth';
       final goingSplash = state.matchedLocation == '/splash';
-      
-      // If we are currently showing splash, do not redirect immediately.
+
       if (goingSplash) return null;
-      
+
       if (!isLoggedIn && !goingAuth) return '/auth';
       if (isLoggedIn && goingAuth) return '/home';
       return null;
@@ -56,7 +55,13 @@ class App extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        colorSchemeSeed: const Color(0xFF10B981),
+        colorSchemeSeed: const Color(0xFF0284C7),
+        scaffoldBackgroundColor: const Color(0xFFF0F9FF),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white,
+          foregroundColor: Color(0xFF0F172A),
+          elevation: 0,
+        ),
       ),
       localizationsDelegates: const [
         AppLocalizations.delegate,

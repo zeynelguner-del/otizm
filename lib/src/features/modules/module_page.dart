@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:otizm_destek_app/l10n/app_localizations.dart';
+import 'package:autintellect_core/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -64,7 +64,7 @@ class ModulePage extends StatelessWidget {
       case 'osb_research':
         return const Color(0xFF0D9488);
       case 'education':
-        return const Color(0xFF7C3AED);
+        return const Color(0xFF0284C7);
       case 'emotions':
         return const Color(0xFFE11D48);
       case 'games':
@@ -84,7 +84,7 @@ class ModulePage extends StatelessWidget {
       case 'objects':
         return const Color(0xFFEC4899);
       case 'sentence_sounds':
-        return const Color(0xFF8B5CF6);
+        return const Color(0xFF0891B2);
       case 'imitation':
         return const Color(0xFF10B981);
       default:
@@ -1599,7 +1599,7 @@ class _StoriesModuleBodyState extends State<_StoriesModuleBody> {
     [Color(0xFFEC4899), Color(0xFFF43F5E)], // Pink
     [Color(0xFF10B981), Color(0xFF34D399)], // Green
     [Color(0xFFF59E0B), Color(0xFFFBBF24)], // Amber
-    [Color(0xFF8B5CF6), Color(0xFFA78BFA)], // Purple
+    [Color(0xFF0891B2), Color(0xFFA78BFA)], // Purple
     [Color(0xFF06B6D4), Color(0xFF22D3EE)], // Cyan
   ];
 
@@ -1988,7 +1988,13 @@ class _MusicModuleBodyState extends State<_MusicModuleBody> {
     _timer?.cancel();
     try {
       await _audioPlayer.stop();
-      await _audioPlayer.play(UrlSource(t.url));
+      await _audioPlayer.setReleaseMode(ReleaseMode.loop);
+      if (t.url.startsWith('http://') || t.url.startsWith('https://')) {
+        await _audioPlayer.play(UrlSource(t.url));
+      } else {
+        final cleanAsset = t.url.startsWith('assets/') ? t.url.substring(7) : t.url;
+        await _audioPlayer.play(AssetSource(cleanAsset));
+      }
     } catch (e) {
       debugPrint("Ses oynatilamadi: $e");
     }
@@ -2416,7 +2422,7 @@ class _AccModuleBodyState extends State<_AccModuleBody> with SingleTickerProvide
             emoji: '😲',
             badgeEmoji: '✨',
             sceneIcon: Icons.auto_awesome_rounded,
-            gradientColors: const [Color(0xFFC084FC), Color(0xFF7C3AED)],
+            gradientColors: const [Color(0xFFC084FC), Color(0xFF0284C7)],
             accentColor: const Color(0xFF5B21B6),
           ),
         ],
@@ -2495,7 +2501,7 @@ class _AccModuleBodyState extends State<_AccModuleBody> with SingleTickerProvide
       _AccCategory(
         title: loc.accCatComm,
         emoji: '💬',
-        color: const Color(0xFF7C3AED),
+        color: const Color(0xFF0284C7),
         cards: [
           _AccCard(
             label: loc.accLabelMe,
@@ -3365,12 +3371,12 @@ class _CalendarModuleBodyState extends State<_CalendarModuleBody> {
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Color(0xFF8B5CF6), Color(0xFF3B82F6)], // Purple/Blue
+              colors: [Color(0xFF0891B2), Color(0xFF3B82F6)], // Purple/Blue
             ),
             borderRadius: BorderRadius.circular(24),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF8B5CF6).withOpacity(0.2),
+                color: const Color(0xFF0891B2).withOpacity(0.2),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -3534,7 +3540,7 @@ class _CalendarModuleBodyState extends State<_CalendarModuleBody> {
             if (s.category == loc.calendarCatSelfCare) {
               catColor = const Color(0xFFF59E0B); // Amber
             } else if (s.category == loc.calendarCatEducation) {
-              catColor = const Color(0xFF8B5CF6); // Purple
+              catColor = const Color(0xFF0891B2); // Purple
             } else if (s.category == loc.calendarCatNutrition) {
               catColor = const Color(0xFF10B981); // Emerald
             } else if (s.category == loc.calendarCatPlay) {
@@ -3702,7 +3708,7 @@ class _GamesModuleBody extends StatelessWidget {
         icon: Icons.palette_rounded,
         emoji: '🎨',
         previewEmojis: const ['🔴', '🔵', '🟢'],
-        gradient: const [Color(0xFF8B5CF6), Color(0xFFA78BFA)],
+        gradient: const [Color(0xFF0891B2), Color(0xFFA78BFA)],
         open: () => _pushGame(context, const _ColorsGamePage()),
       ),
       _GameItem(
@@ -6333,7 +6339,12 @@ class _SensoryModuleBodyState extends State<_SensoryModuleBody> {
     try {
       await _audioPlayer.stop();
       await _audioPlayer.setReleaseMode(ReleaseMode.loop);
-      await _audioPlayer.play(UrlSource(url));
+      if (url.startsWith('http://') || url.startsWith('https://')) {
+        await _audioPlayer.play(UrlSource(url));
+      } else {
+        final cleanAsset = url.startsWith('assets/') ? url.substring(7) : url;
+        await _audioPlayer.play(AssetSource(cleanAsset));
+      }
     } catch (e) {
       debugPrint("Sensory room audio play error: $e");
     }
@@ -6364,7 +6375,7 @@ class _SensoryModuleBodyState extends State<_SensoryModuleBody> {
       }
     });
 
-    _playSensorySound('https://upload.wikimedia.org/wikipedia/commons/1/1f/Waves.ogg');
+    _playSensorySound('audio/waves.wav');
   }
 
   void _addBubble() {
@@ -6435,7 +6446,7 @@ class _SensoryModuleBodyState extends State<_SensoryModuleBody> {
                     isActive: _bgColor == const Color(0xFF14532D),
                     onTap: () {
                       setState(() => _bgColor = const Color(0xFF14532D));
-                      _playSensorySound('https://upload.wikimedia.org/wikipedia/commons/f/f5/XN_Luscinia_megarhynchos_017.ogg');
+                      _playSensorySound('audio/birds.wav');
                     },
                   ),
                   _SensoryButton(
@@ -6444,7 +6455,7 @@ class _SensoryModuleBodyState extends State<_SensoryModuleBody> {
                     isActive: _bgColor == const Color(0xFF0C4A6E),
                     onTap: () {
                       setState(() => _bgColor = const Color(0xFF0C4A6E));
-                      _playSensorySound('https://upload.wikimedia.org/wikipedia/commons/1/1f/Waves.ogg');
+                      _playSensorySound('audio/waves.wav');
                     },
                   ),
                   _SensoryButton(
@@ -6453,7 +6464,7 @@ class _SensoryModuleBodyState extends State<_SensoryModuleBody> {
                     isActive: _bgColor == const Color(0xFF064E3B),
                     onTap: () {
                       setState(() => _bgColor = const Color(0xFF064E3B));
-                      _playSensorySound('https://upload.wikimedia.org/wikipedia/commons/f/f3/Wind_in_Swedish_pine_forest_at_25_mps.ogg');
+                      _playSensorySound('audio/wind.wav');
                     },
                   ),
                   _SensoryButton(
@@ -6462,7 +6473,7 @@ class _SensoryModuleBodyState extends State<_SensoryModuleBody> {
                     isActive: _bgColor == const Color(0xFF7C2D12),
                     onTap: () {
                       setState(() => _bgColor = const Color(0xFF7C2D12));
-                      _playSensorySound('https://upload.wikimedia.org/wikipedia/commons/9/95/Scott_Buckley_%E2%80%93_The_Long_Dark_%28Ambient_Neoclassical_Piano%29.ogg');
+                      _playSensorySound('audio/calming_melody.wav');
                     },
                   ),
                 ],
@@ -6729,7 +6740,7 @@ class _ObjectsModuleBodyState extends State<_ObjectsModuleBody> {
           _wrongAnswers.add(item);
         });
       }
-      _speak(loc.objectsWrongAnswer(item.name));
+      _speak(loc.objectsWrongAnswer(_targetItem!.name));
       HapticFeedback.vibrate();
     }
   }
@@ -7182,7 +7193,7 @@ class _SentenceSoundsModuleBodyState extends State<_SentenceSoundsModuleBody> wi
                 style: const TextStyle(
                   fontSize: 32,
                   fontWeight: FontWeight.w900,
-                  color: Color(0xFF8B5CF6),
+                  color: Color(0xFF0891B2),
                 ),
               ),
               const SizedBox(height: 20),
@@ -7213,7 +7224,7 @@ class _SentenceSoundsModuleBodyState extends State<_SentenceSoundsModuleBody> wi
               ElevatedButton(
                 onPressed: () => Navigator.pop(context),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF8B5CF6),
+                  backgroundColor: const Color(0xFF0891B2),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
                   elevation: 2,
@@ -7251,8 +7262,8 @@ class _SentenceSoundsModuleBodyState extends State<_SentenceSoundsModuleBody> wi
           color: Colors.white,
           child: TabBar(
             controller: _tabController,
-            indicatorColor: const Color(0xFF8B5CF6),
-            labelColor: const Color(0xFF8B5CF6),
+            indicatorColor: const Color(0xFF0891B2),
+            labelColor: const Color(0xFF0891B2),
             unselectedLabelColor: const Color(0xFF6B7280),
             labelStyle: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13.5),
             tabs: [
@@ -7542,11 +7553,11 @@ class _SentenceSoundsModuleBodyState extends State<_SentenceSoundsModuleBody> wi
               color: isPressed ? color.withOpacity(0.4) : color,
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: isPressed ? const Color(0xFF8B5CF6) : color.withOpacity(0.6),
+                color: isPressed ? const Color(0xFF0891B2) : color.withOpacity(0.6),
                 width: isPressed ? 4.0 : 1.5,
               ),
               boxShadow: isPressed
-                  ? [BoxShadow(color: const Color(0xFF8B5CF6).withOpacity(0.4), blurRadius: 12, spreadRadius: 2)]
+                  ? [BoxShadow(color: const Color(0xFF0891B2).withOpacity(0.4), blurRadius: 12, spreadRadius: 2)]
                   : [BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 4, offset: const Offset(0, 2))],
             ),
             child: InkWell(
@@ -7558,7 +7569,7 @@ class _SentenceSoundsModuleBodyState extends State<_SentenceSoundsModuleBody> wi
                   style: TextStyle(
                     fontSize: 32,
                     fontWeight: FontWeight.w900,
-                    color: isPressed ? const Color(0xFF8B5CF6) : const Color(0xFF1F2937),
+                    color: isPressed ? const Color(0xFF0891B2) : const Color(0xFF1F2937),
                   ),
                 ),
               ),

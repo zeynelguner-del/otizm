@@ -1,7 +1,7 @@
-name: otizm_destek_app
-description: Autintellect - Autism Support & Development App (Flutter)
+name: autintellect_core
+description: Autintellect - AAC Communication, IEP Goal Tracker & Autism Support App
 publish_to: "none"
-version: 1.0.0+1
+version: 1.1.0+3
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
@@ -48,9 +48,8 @@ flutter:
     enable-swift-package-manager: false
   uses-material-design: true
   assets:
+    - assets/audio/
     - assets/content/en/
-    - assets/loogo.png
-    - assets/otizeka-logo.png
     - assets/autintellect-logo.png
     - assets/splash_logo.png
     - assets/splash_text.png
