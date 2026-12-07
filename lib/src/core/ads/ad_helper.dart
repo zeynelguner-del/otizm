@@ -10,8 +10,8 @@ class AdHelper {
       // Android Production Banner Ad Unit ID
       return 'ca-app-pub-6555296619233151/6468479658';
     } else if (Platform.isIOS) {
-      // iOS Production Banner Ad Unit ID
-      return 'ca-app-pub-6555296619233151/6839180593';
+      // Autintellect iOS Production Banner Ad Unit ID
+      return 'ca-app-pub-6555296619233151/8711826894';
     } else {
       throw UnsupportedError('Unsupported platform');
     }
@@ -26,8 +26,8 @@ class AdHelper {
       // Android Production Interstitial Ad Unit ID
       return 'ca-app-pub-6555296619233151/1076552175';
     } else if (Platform.isIOS) {
-      // iOS Production Interstitial Ad Unit ID
-      return 'ca-app-pub-6555296619233151/7148265807';
+      // Autintellect iOS Production Interstitial Ad Unit ID
+      return 'ca-app-pub-6555296619233151/9331928940';
     } else {
       throw UnsupportedError('Unsupported platform');
     }
