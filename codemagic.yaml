@@ -37,10 +37,10 @@ workflows:
           dart run flutter_launcher_icons
       - name: Build IPA
         script: |
-          flutter build ipa --release --build-name=1.1.0 --build-number=3 --export-options-plist=$HOME/export_options.plist
+          flutter build ipa --release --build-name=1.1.1 --build-number=4 --export-options-plist=$HOME/export_options.plist
     artifacts:
       - build/ios/ipa/*.ipa
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        submit_to_testflight: false
