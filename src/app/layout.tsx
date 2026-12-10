@@ -15,6 +15,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.otizeka.com"),
+  alternates: {
+    canonical: "./",
+  },
   title: {
     default: "OtiZeka - Otizm Destek ve Özel Eğitim Çocuk Gelişim Platformu",
     template: "%s | OtiZeka",
