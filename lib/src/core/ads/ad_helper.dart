@@ -7,8 +7,8 @@ class AdHelper {
   /// Swap these with your real AdMob Banner Ad Unit IDs when ready for production.
   static String get bannerAdUnitId {
     if (Platform.isAndroid) {
-      // Android Production Banner Ad Unit ID
-      return 'ca-app-pub-6555296619233151/6468479658';
+      // Autintellect Android Production Banner Ad Unit ID
+      return 'ca-app-pub-6555296619233151/2235307638';
     } else if (Platform.isIOS) {
       // Autintellect iOS Production Banner Ad Unit ID
       return 'ca-app-pub-6555296619233151/8711826894';
@@ -23,8 +23,8 @@ class AdHelper {
   /// Swap these with your real AdMob Interstitial Ad Unit IDs when ready for production.
   static String get interstitialAdUnitId {
     if (Platform.isAndroid) {
-      // Android Production Interstitial Ad Unit ID
-      return 'ca-app-pub-6555296619233151/1076552175';
+      // Autintellect Android Production Interstitial Ad Unit ID
+      return 'ca-app-pub-6555296619233151/4258835749';
     } else if (Platform.isIOS) {
       // Autintellect iOS Production Interstitial Ad Unit ID
       return 'ca-app-pub-6555296619233151/9331928940';
