@@ -36,7 +36,9 @@ import {
   ShieldCheck,
   Smartphone,
   Menu,
-  X
+  X,
+  FileText,
+  Target
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -374,6 +376,20 @@ export default function Home() {
 
   const therapyModules = [
     {
+      title: "Dikkat Atölyesi",
+      description: "1., 2. ve 3. Aşama görsel dikkat, gölge, örüntü ve yol takibi",
+      icon: Target,
+      href: "/dikkat-atolyesi",
+      color: "bg-violet-50 text-violet-700 border-violet-100 dark:bg-violet-950/20 dark:text-violet-400 dark:border-violet-900/30 hover:bg-violet-100/50",
+    },
+    {
+      title: "PDF Etkinlikleri",
+      description: "Yazdırılabilir A4 boyama, kesik çizgi, makas ve özel günler",
+      icon: FileText,
+      href: "/pdf-etkinlikleri",
+      color: "bg-rose-50 text-rose-700 border-rose-100 dark:bg-rose-950/20 dark:text-rose-400 dark:border-rose-900/30 hover:bg-rose-100/50",
+    },
+    {
       title: "Eğitici Oyunlar",
       description: "Eğlenirken öğrenmeyi destekleyen aktiviteler",
       icon: Gamepad2,
@@ -688,6 +704,14 @@ export default function Home() {
 
             {/* Desktop Nav Links */}
             <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-bold">
+              <Link href="/dikkat-atolyesi" className="text-zinc-700 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+                <Target size={16} className="text-violet-500" />
+                <span>Dikkat Atölyesi</span>
+              </Link>
+              <Link href="/pdf-etkinlikleri" className="text-zinc-700 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+                <FileText size={16} className="text-rose-500" />
+                <span>PDF Etkinlikleri</span>
+              </Link>
               <Link href="/rehber" className="text-zinc-700 dark:text-zinc-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors flex items-center gap-1.5">
                 <BookOpen size={16} className="text-emerald-500" />
                 <span>Rehber & Makaleler</span>
@@ -730,6 +754,20 @@ export default function Home() {
           {/* Mobile Dropdown Menu */}
           {mobileMenuOpen && (
             <div className="md:hidden border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-6 py-5 space-y-4">
+              <Link
+                href="/dikkat-atolyesi"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-sm font-bold text-violet-600 dark:text-violet-400 py-1"
+              >
+                🎯 Dikkat Atölyesi (1–3. Aşama)
+              </Link>
+              <Link
+                href="/pdf-etkinlikleri"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-sm font-bold text-rose-600 dark:text-rose-400 py-1"
+              >
+                🖨️ PDF Etkinlikleri (A4 Çıktı)
+              </Link>
               <Link
                 href="/is-birligi"
                 onClick={() => setMobileMenuOpen(false)}

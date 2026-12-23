@@ -6,6 +6,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   
   const staticRoutes = [
     '',
+    '/dikkat-atolyesi',
+    '/pdf-etkinlikleri',
     '/rehber',
     '/is-birligi',
     '/hakkimizda',
