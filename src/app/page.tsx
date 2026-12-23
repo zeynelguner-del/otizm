@@ -892,8 +892,8 @@ export default function Home() {
                 <div className="w-full max-w-md bg-white dark:bg-zinc-900 p-3 sm:p-4 rounded-[2.5rem] border border-zinc-200 dark:border-zinc-800 shadow-2xl relative overflow-hidden">
                   <div className="rounded-[2rem] overflow-hidden bg-zinc-950 relative aspect-video flex items-center justify-center">
                     <video
-                      src="/otizeka_promo.mp4"
-                      poster="/otizeka-banner.jpg?v=3"
+                      src="/otizeka_promo.mp4?v=4"
+                      poster="/otizeka-banner.jpg?v=4"
                       controls
                       playsInline
                       className="w-full h-full object-cover block"
@@ -1758,8 +1758,8 @@ export default function Home() {
         >
           <div className="w-full md:w-80 shrink-0 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950 relative shadow-inner">
             <video
-              src="/otizeka_promo.mp4"
-              poster="/otizeka-banner.jpg?v=3"
+              src="/otizeka_promo.mp4?v=4"
+              poster="/otizeka-banner.jpg?v=4"
               controls
               playsInline
               className="w-full h-auto block"
@@ -1776,7 +1776,7 @@ export default function Home() {
               OtiZeka Nedir ve Nasıl Çalışır?
             </h2>
             <p className="text-zinc-500 dark:text-zinc-400 font-bold text-xs sm:text-sm leading-relaxed">
-              Çocuğunuzun gelişimini desteklemek, iletişim kartlarını etkin kullanmak ve günlük rutinleri düzenlemek için hazırladığımız bu kısa rehber videoyu izleyerek OtiZeka uygulamasının tüm özelliklerini kolayca keşfedebilirsiniz.
+              Çocuğunuzun gelişimini desteklemek, Dikkat Atölyesi, yazdırılabilir PDF Etkinlikleri, iletişim kartları ve günlük rutinleri etkin kullanmak için hazırladığımız bu kısa rehber videoyu izleyerek OtiZeka uygulamasının tüm özelliklerini kolayca keşfedebilirsiniz.
             </p>
           </div>
         </motion.div>
