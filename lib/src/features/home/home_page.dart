@@ -347,6 +347,20 @@ class _HomePageState extends ConsumerState<HomePage> {
                       physics: const BouncingScrollPhysics(),
                       children: [
                         _ModuleCarouselTile(
+                          title: 'Attention Workshop',
+                          keyName: 'attention_workshop',
+                          icon: Icons.psychology_rounded,
+                          gradientColors: const [Color(0xFF6D28D9), Color(0xFFA78BFA)],
+                          onTap: () => _navigateToModule('attention_workshop'),
+                        ),
+                        _ModuleCarouselTile(
+                          title: 'PDF Worksheets',
+                          keyName: 'pdf_activities',
+                          icon: Icons.picture_as_pdf_rounded,
+                          gradientColors: const [Color(0xFF4F46E5), Color(0xFF818CF8)],
+                          onTap: () => _navigateToModule('pdf_activities'),
+                        ),
+                        _ModuleCarouselTile(
                           title: loc.modEduGames,
                           keyName: 'games',
                           icon: Icons.sports_esports_rounded,

@@ -79,6 +79,7 @@ class _AuthPageState extends ConsumerState<AuthPage> with SingleTickerProviderSt
   }
 
   Future<void> _submit() async {
+    FocusScope.of(context).unfocus();
     setState(() {
       _error = null;
       _busy = true;
@@ -172,12 +173,14 @@ class _AuthPageState extends ConsumerState<AuthPage> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+          child: Column(
+            children: [
                 const SizedBox(height: 8),
               Row(
                 children: [
@@ -231,14 +234,27 @@ class _AuthPageState extends ConsumerState<AuthPage> with SingleTickerProviderSt
               if (_error != null)
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFFE4E6),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: const Color(0xFFFDA4AF)),
                   ),
-                  child: Text(
-                    _error!,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(Icons.error_outline_rounded, color: Color(0xFF9F1239), size: 20),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          _error!,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF881337),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               if (_error != null) const SizedBox(height: 12),
@@ -349,9 +365,8 @@ class _AuthPageState extends ConsumerState<AuthPage> with SingleTickerProviderSt
           ),
         ),
       ),
-    ),
-  );
-}
+    );
+  }
 }
 
 class _ForgotPasswordDialog extends ConsumerStatefulWidget {

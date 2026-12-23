@@ -85,10 +85,22 @@ class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProvid
       final api = await ref.read(apiClientProvider.future);
       final versionData = await api.getAppVersion();
 
-      final minAndroid = versionData['minAndroidVersion'] as String? ?? '1.0.0';
-      final minIos = versionData['minIosVersion'] as String? ?? '1.0.0';
-      final androidUrl = versionData['androidUrl'] as String? ?? '';
-      final iosUrl = versionData['iosUrl'] as String? ?? '';
+      final minAndroid = (versionData['autintellectMinAndroidVersion'] ??
+              versionData['minAndroidVersion']) as String? ??
+          '1.0.0';
+      final minIos = (versionData['autintellectMinIosVersion'] ??
+              versionData['minIosVersion']) as String? ??
+          '1.0.0';
+      final rawAndroidUrl = (versionData['autintellectAndroidUrl'] ??
+              versionData['androidUrl']) as String? ??
+          '';
+      final rawIosUrl = (versionData['autintellectIosUrl'] ??
+              versionData['iosUrl']) as String? ??
+          '';
+      final androidUrl = (rawAndroidUrl.isEmpty || rawAndroidUrl.contains('otizmdestekapp'))
+          ? 'https://play.google.com/store/apps/details?id=com.autintellect.app'
+          : rawAndroidUrl;
+      final iosUrl = rawIosUrl;
 
       final isAndroid = Platform.isAndroid;
       final minVersion = isAndroid ? minAndroid : minIos;
@@ -104,8 +116,9 @@ class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProvid
     }
 
     if (!mounted) return;
-    final isLoggedIn = ref.read(sessionControllerProvider).valueOrNull?.email != null;
-    if (isLoggedIn) {
+    final session = await ref.read(sessionControllerProvider.future);
+    if (!mounted) return;
+    if (session.email != null) {
       context.go('/home');
     } else {
       context.go('/auth');

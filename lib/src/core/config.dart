@@ -3,4 +3,4 @@ const String appBaseUrl = String.fromEnvironment(
   defaultValue: 'https://www.otizeka.com',
 );
 
-const String appVersion = '1.0.19';
+const String appVersion = '1.1.3';

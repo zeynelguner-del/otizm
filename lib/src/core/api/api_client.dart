@@ -60,13 +60,21 @@ class ApiClient {
   }
 
   Future<void> login({required String email, required String password}) async {
-    final res = await _dio.post('/api/auth/login', data: {'email': email, 'password': password});
-    _ensureOk(res);
+    try {
+      final res = await _dio.post('/api/auth/login', data: {'email': email, 'password': password});
+      _ensureOk(res);
+    } on DioException catch (e) {
+      throw _toApiException(e);
+    }
   }
 
   Future<void> register({required String email, required String password}) async {
-    final res = await _dio.post('/api/auth/register', data: {'email': email, 'password': password});
-    _ensureOk(res);
+    try {
+      final res = await _dio.post('/api/auth/register', data: {'email': email, 'password': password});
+      _ensureOk(res);
+    } on DioException catch (e) {
+      throw _toApiException(e);
+    }
   }
 
   Future<void> logout() async {
@@ -140,13 +148,21 @@ class ApiClient {
   }
 
   Future<void> deleteAccount({required String password}) async {
-    final res = await _dio.post('/api/privacy/delete', data: {'confirm': 'SIL', 'password': password});
-    _ensureOk(res);
+    try {
+      final res = await _dio.post('/api/privacy/delete', data: {'confirm': 'SIL', 'password': password});
+      _ensureOk(res);
+    } on DioException catch (e) {
+      throw _toApiException(e);
+    }
   }
 
   Future<void> forgotPassword({required String email}) async {
-    final res = await _dio.post('/api/auth/forgot-password', data: {'email': email});
-    _ensureOk(res);
+    try {
+      final res = await _dio.post('/api/auth/forgot-password', data: {'email': email});
+      _ensureOk(res);
+    } on DioException catch (e) {
+      throw _toApiException(e);
+    }
   }
 
   Future<void> resetPassword({
@@ -154,12 +170,16 @@ class ApiClient {
     required String code,
     required String newPassword,
   }) async {
-    final res = await _dio.post('/api/auth/reset-password', data: {
-      'email': email,
-      'code': code,
-      'newPassword': newPassword,
-    });
-    _ensureOk(res);
+    try {
+      final res = await _dio.post('/api/auth/reset-password', data: {
+        'email': email,
+        'code': code,
+        'newPassword': newPassword,
+      });
+      _ensureOk(res);
+    } on DioException catch (e) {
+      throw _toApiException(e);
+    }
   }
 
   Future<AdminStats> adminStats() async {
@@ -182,6 +202,52 @@ class ApiClient {
   void _ensureOk(Response res) {
     if (res.statusCode != null && res.statusCode! >= 200 && res.statusCode! < 300) return;
     throw const ApiException('Request failed.');
+  }
+
+  ApiException _toApiException(DioException e) {
+    final status = e.response?.statusCode;
+    final data = e.response?.data;
+    if (data is Map) {
+      final serverError = data['error'] ?? data['message'];
+      if (serverError is String && serverError.trim().isNotEmpty) {
+        final msg = serverError.trim();
+        final lower = msg.toLowerCase();
+        // Translate common Turkish server auth messages for English UI
+        if (lower.contains('şifre') && (lower.contains('hatalı') || lower.contains('yanlış')) ||
+            lower.contains('e-posta veya şifre')) {
+          return const ApiException('Invalid email or password.');
+        }
+        if (lower.contains('kayıtlı') || lower.contains('zaten')) {
+          return const ApiException('An account with this email already exists.');
+        }
+        if (lower.contains('bulunamadı')) {
+          return const ApiException('Account not found. Please check your email.');
+        }
+        if (lower.contains('kod') && (lower.contains('geçersiz') || lower.contains('hatalı') || lower.contains('süresi'))) {
+          return const ApiException('Invalid or expired verification code.');
+        }
+        return ApiException(msg);
+      }
+    }
+    if (e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.sendTimeout ||
+        e.type == DioExceptionType.receiveTimeout ||
+        e.type == DioExceptionType.connectionError) {
+      return const ApiException('Please check your internet connection and try again.');
+    }
+    if (status == 401) {
+      return const ApiException('Invalid email or password.');
+    }
+    if (status == 400) {
+      return const ApiException('Please check your information and try again.');
+    }
+    if (status == 429) {
+      return const ApiException('Too many attempts. Please wait a moment and try again.');
+    }
+    if (status != null && status >= 500) {
+      return const ApiException('Temporary server error. Please try again later.');
+    }
+    return const ApiException('Request could not be completed. Please try again.');
   }
 }
 
