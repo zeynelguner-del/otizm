@@ -71,13 +71,21 @@ class ApiClient {
   }
 
   Future<void> login({required String email, required String password}) async {
-    final res = await _dio.post('/api/auth/login', data: {'email': email, 'password': password});
-    _ensureOk(res);
+    try {
+      final res = await _dio.post('/api/auth/login', data: {'email': email, 'password': password});
+      _ensureOk(res);
+    } on DioException catch (e) {
+      throw _toApiException(e);
+    }
   }
 
   Future<void> register({required String email, required String password}) async {
-    final res = await _dio.post('/api/auth/register', data: {'email': email, 'password': password});
-    _ensureOk(res);
+    try {
+      final res = await _dio.post('/api/auth/register', data: {'email': email, 'password': password});
+      _ensureOk(res);
+    } on DioException catch (e) {
+      throw _toApiException(e);
+    }
   }
 
   Future<void> logout() async {
@@ -152,13 +160,21 @@ class ApiClient {
   }
 
   Future<void> deleteAccount({required String password}) async {
-    final res = await _dio.post('/api/privacy/delete', data: {'confirm': 'SIL', 'password': password});
-    _ensureOk(res);
+    try {
+      final res = await _dio.post('/api/privacy/delete', data: {'confirm': 'SIL', 'password': password});
+      _ensureOk(res);
+    } on DioException catch (e) {
+      throw _toApiException(e);
+    }
   }
 
   Future<void> forgotPassword({required String email}) async {
-    final res = await _dio.post('/api/auth/forgot-password', data: {'email': email});
-    _ensureOk(res);
+    try {
+      final res = await _dio.post('/api/auth/forgot-password', data: {'email': email});
+      _ensureOk(res);
+    } on DioException catch (e) {
+      throw _toApiException(e);
+    }
   }
 
   Future<void> resetPassword({
@@ -166,12 +182,16 @@ class ApiClient {
     required String code,
     required String newPassword,
   }) async {
-    final res = await _dio.post('/api/auth/reset-password', data: {
-      'email': email,
-      'code': code,
-      'newPassword': newPassword,
-    });
-    _ensureOk(res);
+    try {
+      final res = await _dio.post('/api/auth/reset-password', data: {
+        'email': email,
+        'code': code,
+        'newPassword': newPassword,
+      });
+      _ensureOk(res);
+    } on DioException catch (e) {
+      throw _toApiException(e);
+    }
   }
 
   Future<AdminStats> adminStats() async {
@@ -194,5 +214,35 @@ class ApiClient {
   void _ensureOk(Response res) {
     if (res.statusCode != null && res.statusCode! >= 200 && res.statusCode! < 300) return;
     throw const ApiException('İstek başarısız.');
+  }
+
+  ApiException _toApiException(DioException e) {
+    final data = e.response?.data;
+    if (data is Map) {
+      final serverError = data['error'] ?? data['message'];
+      if (serverError is String && serverError.trim().isNotEmpty) {
+        return ApiException(serverError.trim());
+      }
+    }
+    if (e.type == DioExceptionType.connectionTimeout ||
+        e.type == DioExceptionType.sendTimeout ||
+        e.type == DioExceptionType.receiveTimeout ||
+        e.type == DioExceptionType.connectionError) {
+      return const ApiException('İnternet bağlantınızı kontrol edip tekrar deneyin.');
+    }
+    final status = e.response?.statusCode;
+    if (status == 401) {
+      return const ApiException('E-posta veya şifre hatalı.');
+    }
+    if (status == 400) {
+      return const ApiException('Lütfen bilgilerinizi kontrol edip tekrar deneyin.');
+    }
+    if (status == 429) {
+      return const ApiException('Çok fazla deneme yapıldı. Lütfen biraz bekleyip tekrar deneyin.');
+    }
+    if (status != null && status >= 500) {
+      return const ApiException('Sunucuda geçici bir sorun oluştu. Lütfen tekrar deneyin.');
+    }
+    return const ApiException('İşlem tamamlanamadı. Lütfen tekrar deneyin.');
   }
 }

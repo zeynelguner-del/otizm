@@ -9,6 +9,8 @@ import 'package:flutter_tts/flutter_tts.dart';
 
 import '../../core/notifications/notification_service.dart';
 import '../../core/storage/local_store.dart';
+import '../attention_workshop/attention_workshop_page.dart';
+import '../pdf_activities/pdf_activities_page.dart';
 
 class ModulePage extends StatelessWidget {
   final String moduleKey;
@@ -16,6 +18,10 @@ class ModulePage extends StatelessWidget {
 
   String getTitle(BuildContext context) {
     switch (moduleKey) {
+      case 'attention_workshop':
+        return 'Dikkat Atölyesi';
+      case 'pdf_activities':
+        return 'PDF Etkinlikleri';
       case 'guides':
         return 'Otizm & Özel Eğitim Rehberi';
       case 'info':
@@ -55,6 +61,10 @@ class ModulePage extends StatelessWidget {
 
   Color get moduleColor {
     switch (moduleKey) {
+      case 'attention_workshop':
+        return const Color(0xFF6D28D9);
+      case 'pdf_activities':
+        return const Color(0xFF4F46E5);
       case 'guides':
         return const Color(0xFF059669);
       case 'info':
@@ -96,6 +106,12 @@ class ModulePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final Widget body;
     switch (moduleKey) {
+      case 'attention_workshop':
+        body = const AttentionWorkshopBody();
+        break;
+      case 'pdf_activities':
+        body = const PdfActivitiesBody();
+        break;
       case 'guides':
         body = const _GuidesModuleBody();
         break;

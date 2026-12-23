@@ -7,6 +7,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   file_selector_windows
   flutter_timezone
   flutter_tts
+  printing
   url_launcher_windows
 )
 
